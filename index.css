@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Lato:wght@400;700&display=swap');
+
+body {
+    font-family: 'Lato', sans-serif;
+}
+
+/* This font is used for titles */
+.font-bangers {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 2px;
+}
+
+.speech-bubble {
+  position: absolute;
+  background: #ffffff;
+  border-radius: .4em;
+  padding: 1rem;
+  color: #000000;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", sans-serif;
+  font-weight: bold;
+  line-height: 1.3;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.8);
+  z-index: 10;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  cursor: move;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  min-width: 80px;
+  min-height: 50px;
+  box-sizing: border-box;
+}
+
+.dialogue-text {
+  word-break: break-word;
+  text-align: center;
+  hyphens: auto;
+}
+
+/* Bubble Tail SVG */
+.bubble-tail {
+    fill: #ffffff;
+    stroke: #000000;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.8));
+}
+
+.whisper-tail {
+    stroke-dasharray: 6, 4;
+}
+
+.radio-tail {
+    stroke-linejoin: miter;
+}
+
+.weak-tail {
+    stroke-dasharray: 2, 3;
+}
+
+.robotic-tail {
+    stroke-linejoin: miter; /* sharp corners like radio */
+}
+
+
+/* Thought Bubble */
+.thought-bubble {
+  border-radius: 50%;
+}
+
+/* Scream Bubble */
+.scream-bubble {
+  border-radius: 0;
+  clip-path: polygon(0% 15%, 15% 15%, 15% 0%, 25% 10%, 35% 0%, 45% 12%, 55% 2%, 65% 15%, 75% 5%, 85% 15%, 95% 10%, 100% 20%, 90% 85%, 85% 95%, 75% 85%, 65% 100%, 55% 85%, 45% 98%, 35% 85%, 25% 95%, 15% 85%, 5% 90%, 0% 80%);
+}
+
+/* Whisper Bubble */
+.whisper-bubble {
+    border-style: dashed;
+}
+
+/* Radio/Device Bubble */
+.radio-bubble {
+    border-radius: 0;
+    clip-path: polygon(0% 25%, 5% 15%, 10% 25%, 15% 15%, 20% 25%, 25% 15%, 30% 25%, 35% 15%, 40% 25%, 45% 15%, 50% 25%, 55% 15%, 60% 25%, 65% 15%, 70% 25%, 75% 15%, 80% 25%, 85% 15%, 90% 25%, 95% 15%, 100% 25%, 100% 75%, 95% 85%, 90% 75%, 85% 85%, 80% 75%, 75% 85%, 70% 75%, 65% 85%, 60% 75%, 55% 85%, 50% 75%, 45% 85%, 40% 75%, 35% 85%, 30% 75%, 25% 85%, 20% 75%, 15% 85%, 10% 75%, 5% 85%, 0% 75%);
+}
+
+
+/* Narration Box */
+.narration-bubble {
+    border-radius: 0;
+    background-color: #fefcbf; /* Light yellow */
+    box-shadow: none;
+    text-align: left;
+    align-items: flex-start;
+}
+
+/* Weak/Fading Bubble */
+.weak-bubble {
+    border-style: dotted;
+}
+
+/* Internal Monologue Bubble */
+.internal-bubble {
+    border-radius: 0.25rem;
+    background-color: #f3f4f6; /* gray-100 */
+    border-width: 2px;
+    border-style: solid;
+    border-color: #d1d5db; /* gray-300 */
+    box-shadow: 2px 2px 0px 0px rgba(0,0,0,0.5);
+}
+
+/* Robotic/Digital Bubble */
+.robotic-bubble {
+    border-radius: 0;
+    font-family: "Courier New", Courier, monospace;
+}
+
+/* Flashback Bubble */
+.flashback-bubble {
+    border-style: solid;
+    border-color: #d1d5db; /* gray-300 */
+    box-shadow: 0 0 8px 3px rgba(255, 255, 255, 0.6), inset 0 0 5px 2px rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.95);
+    opacity: 0.9;
+}
+
+/* Interactive Handles */
+.interactive-handle {
+    position: absolute;
+    background-color: #4f46e5; /* indigo-600 */
+    border: 2px solid white;
+    z-index: 11; /* Above bubble */
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    border-radius: 50%;
+}
+
+.speech-bubble:hover .interactive-handle, .interactive-handle:hover {
+    opacity: 1;
+}
+
+.resize-handle {
+    width: 14px;
+    height: 14px;
+}
+
+.resize-handle-br { /* bottom-right */
+    bottom: -7px;
+    right: -7px;
+    cursor: se-resize;
+}
+
+.rotate-handle {
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 18px;
+    cursor: grabbing;
+}
+.rotate-handle::before {
+    content: '⟳';
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    line-height: 1;
+}
+
+.tail-handle {
+    width: 18px;
+    height: 18px;
+    cursor: grab;
+    transform: translate(-50%, -50%);
+    z-index: 12;
+}
+
+/* PDF Export Styles */
+
+/* Common page styles */
+.pdf-page {
+    width: 800px;
+    height: 1066px;
+    background: white;
+    box-sizing: border-box;
+    margin: 2rem auto;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    color: black;
+}
+
+/* Cover page specific styles */
+.cover-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.cover-title {
+    font-family: 'Bangers', cursive;
+    font-size: 5rem;
+    color: black;
+    margin-bottom: 0.5rem;
+}
+
+.cover-author {
+    font-family: 'Lato', sans-serif;
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 2rem;
+}
+
+.cover-image-container {
+    width: 80%;
+    height: 60%;
+    border: 4px solid black;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.cover-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Grid page specific styles */
+.grid-page {
+    padding: 30px;
+}
+
+.panel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 30px;
+    width: 100%;
+    height: 100%;
+}
+
+.grid-cell {
+    position: relative;
+}
+
+/* This now applies to grid cells */
+.panel-content-wrapper {
+    width: 100%;
+    height: 100%;
+    border: 2px solid black;
+    position: relative;
+    overflow: hidden;
+    background-color: #f0f0f0;
+}
+
+.panel-content-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Make bubbles on export non-interactive */
+.export-bubble {
+    pointer-events: none;
+    user-select: none;
+}
